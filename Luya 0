@@ -1,0 +1,373 @@
+luya/
+├── frontend/
+│ ├── público/
+│ │ ├── luya-english.jpg
+│ │ ├── luya-espanhol.jpg
+│ │ ├── luya-premium.jpg
+│ │ ├── luya-futuro.jpg
+│ │ └── luya-premium2.jpg
+│ ├── src/
+│ │ ├── componentes/
+│ │ │ ├── Herói.jsx
+│ │ │ ├── Cursos.jsx
+│ │ │ ├── Premium.jsx
+│ │ │ ├── Futuro.jsx
+│ │ │ └── Rodapé.jsx
+│ │ └── App.jsx
+│ └── index.html
+└── README.md// src/App.jsx
+import React from "react";
+import Hero from "./components/Hero";
+Importar Cursos de "./components/Cursos";
+Importar Premium de "./components/Premium";
+import Future from "./components/Future";
+import Footer from "./components/Footer";
+
+função App() {
+  retornar (
+    <div>
+      <Herói />
+      <Cursos />
+      <Premium />
+      <Futuro />
+      <Rodapé />
+    </div>
+  );
+}
+
+export default App;// src/components/Hero.jsx
+import React from "react";
+
+export default function Hero() {
+  retornar (
+    <section style={{ textAlign: "center", padding: "50px" }}>
+      <img src="/luya-future.jpg" alt="Luya Future" style={{ width: "100%", borderRadius:"10px" }} />
+      <h1>LUYA - O Futuro da Aprendizagem</h1>
+      <p>Uma plataforma adaptativa de IA para inglês e espanhol</p>
+      <button style={{padding:"10px 20px", background:"blue", color:"white", border:"none", borderRadius:"5px"}}>
+        gároco
+      </button>
+    </section>
+  );
+}// src/components/Courses.jsx
+import React from "react";
+
+export default function Courses() {
+  retornar (
+    <section style={{ display: "flex", justifyContent: "space-around", padding: "40px" }}>
+      <div>
+        <img src="/luya-english.jpg" alt="Curso de Inglês" style={{ width:"250px", borderRadius:"10px" }} />
+        <h3>Curso de Inglês</h3>
+        <p>Aulas gratuitas e premium com IA adaptativa.</p>
+      </div>
+      <div>
+        <img src="/luya-spanish.jpg" alt="Curso de Espanhol" style={{ width:"250px", borderRadius:"10px" }} />
+        <h3>Curso de Espanhol</h3>
+        <p>Aprenda espanhola com exercícios interativos.</p>
+      </div>
+    </section>
+  );
+}// src/components/Premium.jsx
+import React from "react";
+
+export default function Premium() {
+  retornar (
+    <section style={{ textAlign: "center", padding: "40px", background:"#111", color:"white" }}>
+      <img src="/luya-premium.jpg" alt="Plano Premium" style={{ width:"100%", borderRadius:"10px" }} />
+      <h2>Plano Premium - Experiência Luya Futura</h2>
+      <ul style={{ listStyle:"none", padding:"0" }}>
+        <li>🎙️ Escolha a voz da IA</li>
+        <li>📊 Relatórios de Progresso</li>
+        <li>📜 Certificado Digital</li>
+      </ul>
+      <button style={{padding:"10px 20px", background:"orange", color:"white", border:"none", borderRadius:"5px"}}>
+        Assine Agora
+      </button>
+    </section>
+  );
+}// src/components/Future.jsx
+import React from "react";
+
+export default function Future() {
+  retornar (
+    <section style={{ textAlign: "center", padding: "40px" }}>
+      <img src="/luya-premium2.jpg" alt="Luya Futuro" style={{ largura:"100%", borderRadius:"10px" }} />
+      <h2>O Futuro do Aprendizado</h2>
+      <p>IA adaptativa que evolui com você.</p>
+    </section>
+  );
+}// src/components/Footer.jsx
+import React from "react";
+
+export default function Footer() {
+  retornar (
+    <footer style={{ textAlign: "center", padding: "20px", background:"#f4f4f4" }}>
+      <p>© 2026 Luya - Todos os direitos reservados</p>
+    </footer>
+  );
+}// src/components/Login.jsx
+import React, { useState } from "react";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
+
+export default function Login() {
+  const [email, setEmail] = useState("");
+  const [senha, definirSenha] = useState("");
+
+  const auth = getAuth();
+
+  const handleLogin = async () => {
+    aguardar signInWithEmailAndPassword(auth, email, password);
+    alert("Login realizado com sucesso!");
+  };
+
+  const handleRegister = async () => {
+    await createUserWithEmailAndPassword(auth, email, password);
+    alert("Cadastro realizado com sucesso!");
+  };
+
+  retornar (
+    <section style={{ textAlign: "center", padding: "40px" }}>
+      <h2>Área do Aluno</h2>
+      <input type="email" placeholder="Email" onChange={(e) => setEmail(e.target.value)} />
+      <input type="password" placeholder="Senha" onChange={(e) => setPassword(e.target.value)} />
+      <div style={{ marginTop: "10px" }}>
+        <button onClick={handleLogin}>Entrar</button>
+        <button onClick={handleRegister}>Cadastrar</button>
+      </div>
+    </section>
+  );
+}// src/components/Dashboard.jsx
+import React from "react";
+
+export default function Dashboard() {
+  retornar (
+    <section style={{ padding: "40px" }}>
+      <h2>Meu Progresso</h2>
+      <ul>
+        <li>Inglês - Lição 1 ✅</li>
+        <li>Espanhol - Lição 1 ⏳</li>
+      </ul>
+      <button style={{padding:"10px 20px", background:"green", color:"white"}}>
+        Continuar
+      </button>
+    </section>
+  );
+npm install stripe// backend/server.js
+import express de "express";
+import Stripe from "stripe";
+importar cors de "cors";
+
+const app = express();
+const stripe = new Stripe("SUA_CHAVE_SECRETA_STRIPE"); // Substituição pela chave real
+
+app.use(cors());
+app.use(express.json());
+
+// rota de checkout
+app.post("/create-checkout-session", async (req, res) => {
+  tentar {
+    const session = await stripe.checkout.sessions.create({
+      tipos_de_método_de_pagamento: ["cartão"],
+      itens_da_linha: [
+        {
+          dados_de_preço: {
+            moeda: "brl",
+            dados_do_produto: {
+              nome: "Plano Premium Luya",
+              descrição: "Aulas avançadas, IA adaptativa e certificado digital",
+            },
+            valor unitário: 4990, // R$49,90 em centavos
+          },
+          Quantidade: 1
+        },
+      ],
+      modo: "assinatura",
+      success_url: "http://localhost:5173/success",
+      cancel_url: "http://localhost:5173/cancel",
+    });
+
+    res.json({ url: session.url });
+  } catch (erro) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.listen(3001, () => console.log("Servidor Stripe rodando na porta 3001"));// src/components/CheckoutButton.jsx
+import React from "react";
+
+export default function CheckoutButton() {
+  const handleCheckout = async () => {
+    const res = await fetch("http://localhost:3001/create-checkout-session", {
+      método: "POST",
+    });
+    const data = await res.json();
+    janela.localização.href = dados.url; //redirecionamento para Stripe
+  };
+
+  retornar (
+    <botão 
+      onClick={handleCheckout} 
+      style={{padding:"10px 20px", background:"orange", color:"white", border:"none", borderRadius:"5px"}}
+    >
+      Assine Agora
+    </button>
+  );
+}// src/components/AdminDashboard.jsx
+import React from "react";
+
+export default function AdminDashboard() {
+  retornar (
+    <section style={{ padding: "40px" }}>
+      <h2>Painel Administrativo - Luya</h2>
+      <div style={{ display: "flex", justifyContent: "space-around", marginTop: "20px" }}>
+        <div style={{ border:"1px solid #ccc", padding:"20px", borderRadius:"10px" }}>
+          <h3>Assinaturas Ativas</h3>
+          <p>330</p>
+        </div>
+        <div style={{ border:"1px solid #ccc", padding:"20px", borderRadius:"10px" }}>
+          <h3>Receita Total</h3>
+          <p>R$ 52.300</p>
+        </div>
+        <div style={{ border:"1px solid #ccc", padding:"20px", borderRadius:"10px" }}>
+          <h3>Alunos Ativos</h3>
+          <p>1.200</p>
+        </div>
+      </div>
+    </section>
+  );
+npm install recharts// src/components/AdminDashboard.jsx
+import React from "react";
+import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from "recharts";
+
+const assinaturasData = [
+  {mes: "Jan", assinaturas: 120 },
+  {mes: "Fev", assinaturas: 330 },
+  {mes: "Mar", assinaturas: 500 },
+];
+
+const receitaData = [
+  {mes: "Jan", receita: 18000 },
+  {mes: "Fev", receita: 52000 },
+  {mes: "Mar", receita: 75000 },
+];
+
+export default function AdminDashboard() {
+  retornar (
+    <section style={{ padding: "40px" }}>
+      <h2>Painel Administrativo - Luya</h2>
+
+      <div style={{ display: "flex", justifyContent: "space-around", marginTop: "40px" }}>
+        {/* Gráfico de assinaturas */}
+        <div>
+          <h3>Assinaturas Ativas</h3>
+          <LineChart width={400} height={300} data={assinaturasData}>
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis dataKey="mes" />
+            <YAxis />
+            <Tooltip />
+            <Legenda />
+            <Line type="monotone" dataKey="assinaturas" stroke="#8884d8" />
+          </GráficoDeLinhas>
+        </div>
+
+        {/* Gráfico de receita */}
+        <div>
+          <h3>Receita Mensal (R$)</h3>
+          <BarChart width={400} height={300} data={receitaData}>
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis dataKey="mes" />
+            <YAxis />
+            <Tooltip />
+            <Legenda />
+            <Bar dataKey="receita" fill="#82ca9d" />
+          </GráficoDeBarras>
+        </div>
+      </div>
+    </section>
+  );
+}// backend/server.js
+import express de "express";
+import Stripe from "stripe";
+importar cors de "cors";
+
+const app = express();
+const stripe = new Stripe("SUA_CHAVE_SECRETA_STRIPE"); // Substituição pela chave real
+
+app.use(cors());
+app.use(express.json());
+
+// rota para listar assinaturas
+app.get("/subscriptions", async (req, res) => {
+  tentar {
+    const subscriptions = await stripe.subscriptions.list({ limit: 10 });
+    res.json(assinaturas);
+  } catch (erro) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// rota para listar faturamento
+app.get("/payments", async (req, res) => {
+  tentar {
+    const charges = await stripe.charges.list({ limit: 10 });
+    res.json(cargas);
+  } catch (erro) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.listen(3001, () => console.log("Servidor Stripe rodando na porta 3001"));// src/components/AdminDashboard.jsx
+import React, { useEffect, useState } from "react";
+import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from "recharts";
+
+export default function AdminDashboard() {
+  const [assinaturas, setAssinaturas] = useState([]);
+  const [receita, setReceita] = useState([]);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const subsRes = await fetch("http://localhost:3001/subscriptions");
+      const subsData = await subsRes.json();
+      setAssinaturas(subsData.data.map((s, i) => ({ mes: `#${i+1}`, assinaturas: s.items.data.length })));
+
+      const payRes = await fetch("http://localhost:3001/payments");
+      const payData = await payRes.json();
+      setReceita(payData.data.map((p, i) => ({ mes: `#${i+1}`, receita: p.amount/100 })));
+    };
+    buscarDados();
+  }, []);
+
+  retornar (
+    <section style={{ padding: "40px" }}>
+      <h2>Painel Administrativo - Luya</h2>
+
+      <div style={{ display: "flex", justifyContent: "space-around", marginTop: "40px" }}>
+        {/* Gráfico de assinaturas */}
+        <div>
+          <h3>Assinaturas Ativas</h3>
+          <LineChart width={400} height={300} data={assinaturas}>
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis dataKey="mes" />
+            <YAxis />
+            <Tooltip />
+            <Legenda />
+            <Line type="monotone" dataKey="assinaturas" stroke="#8884d8" />
+          </GráficoDeLinhas>
+        </div>
+
+        {/* Gráfico de receita */}
+        <div>
+          <h3>Receita Mensal (R$)</h3>
+          <BarChart width={400} height={300} data={receita}>
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis dataKey="mes" />
+            <YAxis />
+            <Tooltip />
+            <Legenda />
+            <Bar dataKey="receita" fill="#82ca9d" />
+          </GráficoDeBarras>
+        </div>
+      </div>
+    </section>
+  );
+}
